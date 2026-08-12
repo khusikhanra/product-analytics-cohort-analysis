@@ -116,7 +116,8 @@ The `Date` field in the source export is populated for only **42.9%** of valid l
 ## 🗺️ Revenue Geography
 
 <p align="center">
-  <img src="assets/03_top_countries_revenue.png" alt="Top international markets by revenue, excluding UK" width="85%">
+ <img width="1470" height="873" alt="top_countries_revenue" src="https://github.com/user-attachments/assets/0b175f0e-582c-4b9f-af79-228955ec1d55" />
+
 </p>
 
 <p align="center"><sub>UK excluded here — it accounts for 84.3% of total revenue and would flatten every other bar to invisibility on a shared axis.</sub></p>
@@ -138,7 +139,8 @@ Customers are grouped into monthly cohorts by the date of their first purchase, 
 ## 👥 New vs. Returning Revenue
 
 <p align="center">
-  <img src="assets/05_new_vs_returning_revenue.png" alt="Revenue share by customer type" width="55%">
+ <img width="972" height="1023" alt="new_vs_returning_revenue" src="https://github.com/user-attachments/assets/93c5c586-c1f5-4f0d-ae64-f20055b0f37c" />
+
 </p>
 
 <br>
@@ -146,7 +148,8 @@ Customers are grouped into monthly cohorts by the date of their first purchase, 
 ## 🏆 Top Products by Revenue
 
 <p align="center">
-  <img src="assets/04_top_products_revenue.png" alt="Top 10 products by revenue" width="100%">
+  <img width="1473" height="873" alt="top_products_revenue" src="https://github.com/user-attachments/assets/26171184-a28e-4a19-972a-9f702a41eba8" />
+
 </p>
 
 <br>
