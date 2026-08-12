@@ -17,7 +17,8 @@
 <br>
 
 <p align="center">
-  <img src="assets/01_monthly_revenue_trend.png" alt="Monthly revenue trend" width="100%">
+  <img width="1622" height="723" alt="monthly_revenue_trend" src="https://github.com/user-attachments/assets/1f97e937-b1dc-47ed-a057-6b9125b96922" />
+
 </p>
 
 <br>
