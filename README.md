@@ -128,8 +128,8 @@ The `Date` field in the source export is populated for only **42.9%** of valid l
 Customers are grouped into monthly cohorts by the date of their first purchase, then tracked forward to measure what share of each cohort is still buying in each subsequent month.
 
 <p align="center">
-  <img src="assets/02_cohort_retention_heatmap.png" alt="Customer cohort retention heatmap" width="100%">
-</p>
+ <img width="1817" height="1248" alt="cohort_retention_heatmap" src="https://github.com/user-attachments/assets/f9f23d4a-2ba9-46c1-a7ff-d048bb4f0df7" />
+
 
 **Reading the heatmap:** each row is a cohort (customers acquired that month); each column is months-since-first-purchase; each cell is the % of that cohort still active. Column 0 is always 100% by definition — it's the baseline everything else is measured against.
 
