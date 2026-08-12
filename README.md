@@ -209,7 +209,7 @@ Business Insights & Recommendations
 ```
 .
 ├── README.md                                    ← you are here
-├── online_retail_cleaned.csv                    ← cleaned, analysis-ready transaction data
+├── online_retail_cleaned.zip                    ← cleaned, analysis-ready transaction data
 ├── product_analytics_cohort_analysis.sql        ← SQL: KPIs, cohort tables, RFM-ready aggregates
 ├── product_analytics_cohort_analysis.ipynb      ← Python: cleaning, EDA, cohort & RFM analysis, charts
 ├── Product_Analytics_Cohort_Analysis.pbix       ← Power BI: interactive stakeholder dashboard
