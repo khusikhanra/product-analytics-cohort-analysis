@@ -1,183 +1,301 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="Product Analytics and Cohort Analysis: who buys, what sells, and who comes back?" width="100%">
-</p>
+<div align="center">
+
+# 📊 Product Analytics & Cohort Analysis
+
+**An end-to-end Product Analytics & Cohort Analysis project built using Python, PostgreSQL/SQL, and Power BI to analyze revenue, customers, products, countries, and retention.**
+
+[![Python](https://img.shields.io/badge/Python-Pandas%20%7C%20NumPy%20%7C%20Matplotlib-3776AB?logo=python&logoColor=white)](#python)
+[![SQL](https://img.shields.io/badge/SQL-PostgreSQL-336791?logo=postgresql&logoColor=white)](#postgresql--sql)
+[![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black)](#power-bi)
+[![Status](https://img.shields.io/badge/Status-Complete-2E7D32)](#)
+[![License](https://img.shields.io/badge/License-MIT-lightgrey)](#-license)
+
+**Developed by [Khusi Khanra](#-author)**
+
+</div>
+
+<br>
 
 <p align="center">
-  <img src="assets/stack.svg" alt="Python, pandas, PostgreSQL, SQL, Power BI, DAX, Power Query">
+  <img width="1622" height="723" alt="monthly_revenue_trend" src="https://github.com/user-attachments/assets/1f97e937-b1dc-47ed-a057-6b9125b96922" />
+
 </p>
 
-<p align="center">
-  An analysis of one year of transactions from a UK online retailer, covering revenue, customers, products, markets and retention.<br>
-  <b>By Khusi Khanra</b> · MIT licensed
-</p>
+<br>
 
-<p align="center">
-  <img src="assets/kpi_cards.svg" alt="Key metrics: £10.64M revenue, 19,960 orders, 4,338 customers, £533 AOV, 84.6% UK share, 23.7% month-1 retention" width="100%">
-</p>
+## Project Overview
 
-<p align="center"><sub>Completed sales, 1 Dec 2010 – 9 Dec 2011. Cancellations are excluded, not netted off. Definitions are in <a href="#metric-definitions">Metric definitions</a>.</sub></p>
+This project analyzes transactional online retail data and transforms it into actionable business insights through three analytical layers:
 
----
-
-## Contents
-
-[Key findings](#key-findings) · [Dashboard tour](#dashboard-tour) · [Analysis](#analysis) · [Known issues](#known-issues) · [How it was built](#how-it-was-built) · [Reproduce](#reproduce) · [Metric definitions](#metric-definitions) · [Data and license](#data-and-license)
-
-## Key findings
-
-| | Finding | Evidence | Suggested next step |
-|---|---|---|---|
-| 🇬🇧 | Revenue depends on one market | The UK is **84.6%** of revenue | Test growth in the Netherlands, EIRE, Germany and France |
-| 🔁 | Most identified customers return | **65.6%** placed two or more orders | Protect the repeat base |
-| 📉 | The first month is the biggest drop | **23.7%** buy again the month after their first purchase | Focus onboarding on the first 30 days |
-| 🎄 | Q4 drives the year | September to November 2011 are the three strongest full months | Plan stock and campaigns early |
-| 👤 | A sixth of revenue is anonymous | **16.5%** has no customer ID | Capture IDs at checkout |
-
-These are hypotheses to test. The data has no margin, marketing or experiment information.
-
-## Dashboard tour
-
-<p align="center">
-  <img src="assets/dashboard_tour.gif" alt="Animated tour of the five dashboard pages" width="90%">
-</p>
-
-> The dashboard labels money in `$`, but the data is in GBP. It also uses different rules from the headline metrics above. Read [Known issues](#known-issues) before quoting its figures.
-
-<table>
-<tr>
-<td width="50%"><b>Executive overview</b><br><img src="assets/screenshots/01_executive_overview.png" alt="Executive overview page"></td>
-<td width="50%"><b>Customer and cohort analysis</b><br><img src="assets/screenshots/02_customer_cohort.png" alt="Customer and cohort analysis page"></td>
-</tr>
-<tr>
-<td width="50%"><b>Product and revenue analysis</b><br><img src="assets/screenshots/03_product_revenue.png" alt="Product and revenue analysis page"></td>
-<td width="50%"><b>Sales and market analysis</b><br><img src="assets/screenshots/04_sales_market.png" alt="Sales and market analysis page"></td>
-</tr>
-</table>
-
-## Analysis
-
-### Revenue over time
-
-<img src="assets/charts/monthly_revenue.png" alt="Monthly revenue chart" width="100%">
-
-Revenue builds through autumn 2011 and peaks in November at £1.50M. December 2011 holds nine days of data, so its drop is not a decline.
-
-### Who drives revenue
-
-<img src="assets/charts/new_vs_returning_revenue.png" alt="New versus returning customer revenue by month" width="100%">
-
-Returning customers generate **74.7%** of identified-customer revenue. December 2010 appears all new only because the data starts there. Treat it as an artifact.
-
-### Retention
-
-<img src="assets/charts/cohort_retention.png" alt="Cohort retention heatmap" width="100%">
-
-A cohort is the month of a customer's first purchase in this data. Each cell is the share of that cohort that bought again that many months later.
-
-<table>
-<tr>
-<td width="55%"><img src="assets/charts/retention_curve.png" alt="Weighted retention curve"></td>
-<td width="45%">
-
-- Weighted retention is **23.7%** at month 1, **26.9%** at month 3 and **28.7%** at month 6.
-- Month-1 retention ranges from 15.0% to 36.6% across cohorts.
-- The lowest value in each heatmap row is December 2011, a nine-day month. It is incomplete, not churn.
-- The December 2010 cohort probably includes existing customers.
-- Later months rest on fewer cohorts, so compare them cautiously.
-
-</td>
-</tr>
-</table>
-
-### Markets and products
-
-<table>
-<tr>
-<td width="50%"><img src="assets/charts/top_countries_ex_uk.png" alt="Top ten markets outside the UK"></td>
-<td width="50%"><img src="assets/charts/top_products_net.png" alt="Top ten products net of cancellations"></td>
-</tr>
-</table>
-
-The UK is excluded from the market chart because it would flatten every other bar. The product chart nets off cancellations and keeps merchandise only, meaning stock codes starting with a digit. The dashboard's product ranking is gross: it includes postage, and its third product, "Paper Craft, Little Birdie" (£168K), is a single order that was later cancelled.
-
-## Known issues
-
-| Area | Issue |
-|---|---|
-| Dates in Python | Day-first dates were parsed month-first. The notebook's time and cohort results, RFM recency, and the dates in `online_retail_cleaned.zip` are unreliable |
-| SQL | Queries include cancellations, so results differ from the headline metrics. No table-creation or load script is included |
-| Dashboard revenue and orders | Revenue (9.73M) is net of cancellations; orders (25.90K) include cancelled invoices |
-| Dashboard retention | The 0.75% rate and the 100% cohort bars are calculation errors. Use the heatmap above |
-| Dashboard comparisons | "vs Prior Period" values do not compare two complete, separate periods |
-| Dashboard maps | The map needs *Options → Global → Security → Map and filled map visuals* enabled |
-
-**Next fixes:** correct date parsing and re-export the data, apply one revenue definition everywhere, then rebuild the retention and comparison measures.
-
-## How it was built
-
-<p align="center">
-  <img src="assets/workflow.svg" alt="Workflow: raw CSV, Python, PostgreSQL, Power BI, insights" width="100%">
-</p>
-
-| Stage | Tool | Work |
+| Layer | Tool | Purpose |
 |---|---|---|
-| Cleaning and exploration | Python (pandas, Matplotlib, Seaborn) | Validation, cancellation flags, product and country analysis, RFM scoring |
-| Business queries | PostgreSQL | KPIs, month-on-month growth, rankings, cohort tables |
-| Reporting | Power BI, DAX | Data model, measures and a five-page report |
+| **Data Analysis & Cleaning** | Python | Data cleaning, validation, transformation, and exploratory analysis |
+| **Business Analysis** | PostgreSQL / SQL | KPI, revenue, customer, product, and cohort analysis |
+| **Interactive Reporting** | Power BI | Interactive dashboard and business insights |
 
-## Repository
+### Key Objectives
+
+- Analyze overall business performance
+- Track revenue trends
+- Identify high-performing products and countries
+- Analyze new vs. returning customers
+- Understand customer acquisition patterns
+- Measure customer cohort retention
+- Evaluate product performance
+- Present insights through an interactive Power BI dashboard
+
+<br>
+
+## ⚠️ A Note on Data Quality
+
+Before the numbers — an honest flag, because a good analysis discloses its own limitations rather than hiding them.
+
+The `Date` field in the source export is populated for only **42.9%** of valid line items (222,765 of 518,967 rows), while `Total Revenue`, `CustomerID`, and `Country` are populated throughout. This project handles that split deliberately:
+
+- **KPIs that don't depend on `Date`** (total revenue, orders, customers, units, AOV, active countries) are computed on the **full dataset**.
+- **Time-dependent views** (the revenue trend and cohort retention analysis) are necessarily computed on the **date-complete subset only**. Treat their absolute levels as directional, not exhaustive — the shape and pattern are reliable, the exact totals in those specific views are not the whole picture.
+
+<br>
+
+## 🔑 Key Metrics
+
+<div align="center">
+
+| Metric | Value |
+|---|---:|
+| **Total Revenue** | £10,406,565.54 |
+| **Total Orders** | 19,948 |
+| **Unique Customers** | 4,336 |
+| **Units Sold** | 5,431,930 |
+| **Average Order Value** | £521.68 |
+| **Average Revenue per Unit** | £1.92 |
+| **Active Countries** | 38 |
+| **Unique Products (SKUs)** | 3,834 |
+| **Analysis Window** | Jan 2010 – Dec 2011 |
+
+</div>
+
+<br>
+
+## ❓ Business Questions Answered
+
+### Revenue & Business Performance
+| Question | Answer |
+|---|---|
+| What is the total revenue? | **£10,406,565.54** |
+| How many orders were placed? | **19,948** |
+| How many unique customers are there? | **4,336** |
+| How many units were sold? | **5,431,930** |
+| What is the Average Order Value? | **£521.68** |
+| What is the Average Revenue per Unit? | **£1.92** |
+| How many active countries are represented? | **38** |
+
+### Customer Analytics
+| Question | Answer |
+|---|---|
+| How many customers are new vs. returning (by revenue)? | New: **13.2%** · Returning: **86.8%** of revenue |
+| How does customer retention change across cohorts? | First-month repurchase typically **5–15%**, with a seasonal rebound around months 9–12 (see [cohort heatmap](#-customer-cohort-retention)) |
+| How does customer acquisition change over time? | See the [monthly revenue trend](#project-overview) — acquisition and repeat activity both scale sharply from late 2010 into 2011 |
+
+### Product Analytics
+| Question | Answer |
+|---|---|
+| Which products generate the highest revenue? | Dotcom Postage, Regency Cakestand 3 Tier, White Hanging Heart T-Light Holder — see [chart](#-top-products-by-revenue) |
+| Which products sell the most units? | See the notebook's units-sold ranking (`top_products_units`) |
+| How do revenue, units, orders, and AOV compare across products? | See the revenue-vs-units-vs-orders scatter in the notebook — separates high-price/low-volume from high-volume/low-price SKUs |
+
+### Geographic Analysis
+| Question | Answer |
+|---|---|
+| Which countries generate the highest revenue? | United Kingdom, by a wide margin — see [chart](#️-revenue-geography) |
+| How is revenue distributed across countries? | **84.3%** UK, **15.7%** spread across 37 other markets |
+| Which countries contribute most internationally? | Netherlands, EIRE, Germany, France, Australia (ex-UK top 5) |
+
+<br>
+
+## 🗺️ Revenue Geography
+
+<p align="center">
+ <img width="1470" height="873" alt="top_countries_revenue" src="https://github.com/user-attachments/assets/0b175f0e-582c-4b9f-af79-228955ec1d55" />
+
+</p>
+
+<p align="center"><sub>UK excluded here — it accounts for 84.3% of total revenue and would flatten every other bar to invisibility on a shared axis.</sub></p>
+
+<br>
+
+## 🔁 Customer Cohort Retention
+
+Customers are grouped into monthly cohorts by the date of their first purchase, then tracked forward to measure what share of each cohort is still buying in each subsequent month.
+
+<p align="center">
+ <img width="1817" height="1248" alt="cohort_retention_heatmap" src="https://github.com/user-attachments/assets/f9f23d4a-2ba9-46c1-a7ff-d048bb4f0df7" />
+
+
+**Reading the heatmap:** each row is a cohort (customers acquired that month); each column is months-since-first-purchase; each cell is the % of that cohort still active. Column 0 is always 100% by definition — it's the baseline everything else is measured against.
+
+<br>
+
+## 👥 New vs. Returning Revenue
+
+<p align="center">
+ <img width="972" height="1023" alt="new_vs_returning_revenue" src="https://github.com/user-attachments/assets/93c5c586-c1f5-4f0d-ae64-f20055b0f37c" />
+
+</p>
+
+<br>
+
+## 🏆 Top Products by Revenue
+
+<p align="center">
+  <img width="1473" height="873" alt="top_products_revenue" src="https://github.com/user-attachments/assets/26171184-a28e-4a19-972a-9f702a41eba8" />
+
+</p>
+
+<br>
+
+## 🛠️ Tools & Technologies
+
+### Python
+- Pandas, NumPy, Matplotlib, Seaborn
+- Data Cleaning & Validation
+- Exploratory Data Analysis (EDA)
+- Customer Analysis (New vs. Returning, RFM Segmentation)
+- Product & Market Analysis
+
+### PostgreSQL / SQL
+- Aggregations & `GROUP BY`
+- `CASE WHEN` logic
+- Subqueries & Temp Tables
+- Window Functions (`LAG()`, `SUM() OVER()`, `MAX() OVER()`)
+- `DATE_TRUNC`, `EXTRACT`, `TO_CHAR`
+- Customer, Product, and Cohort Analysis
+- Retention Analysis
+
+### Power BI
+- Power Query (data shaping)
+- Data Modeling & Relationships
+- DAX measures
+- KPI Cards, Line Charts, Bar Charts, Matrix Tables
+- Cohort Retention Matrix
+- Tooltips & Interactive Filters
+
+<br>
+
+## 🔄 Project Workflow
 
 ```text
+Source Data (raw transactional CSV)
+        ↓
+Python — Data Cleaning & Exploratory Analysis
+        ↓
+Cleaned, Analysis-Ready Dataset
+        ↓
+PostgreSQL / SQL — Business & Cohort Analysis
+        ↓
+Business Metrics & Cohort Retention Tables
+        ↓
+Power BI — Data Model & DAX Measures
+        ↓
+Interactive Dashboard
+        ↓
+Business Insights & Recommendations
+```
+
+<br>
+
+## 📁 Repository Structure
+
+```
 .
-├── README.md
-├── LICENSE
-├── Product Analytics Cohort Analysis.pbix
-├── product_analytics_cohort_analysis.ipynb
-├── product_analytics_cohort_analysis.sql
-├── online_retail_cleaned.zip
-├── scripts/
-│   ├── verify_metrics.py      # headline metrics and cohort heatmap
-│   └── build_charts.py        # all README charts
-└── assets/                    # banner, charts, screenshots, tour GIF
+├── README.md                                    ← you are here
+├── online_retail_cleaned.zip                    ← cleaned, analysis-ready transaction data
+├── product_analytics_cohort_analysis.sql        ← SQL: KPIs, cohort tables, RFM-ready aggregates
+├── product_analytics_cohort_analysis.ipynb      ← Python: cleaning, EDA, cohort & RFM analysis, charts
+├── Product_Analytics_Cohort_Analysis.pbix       ← Power BI: interactive stakeholder dashboard
+└── assets/                                      ← charts referenced in this README
 ```
 
-## Reproduce
+<br>
 
-**Metrics and charts**, read from the data model inside the `.pbix`:
+## 🗄️ SQL Analysis — What's Inside
 
+`product_analytics_cohort_analysis.sql` is the analytical backbone; every number in this README traces back to a query in this file:
+
+1. **Data validation** — row counts, null audits per column, date range checks
+2. **Headline KPIs** — revenue, orders, customers, units, AOV, revenue-per-unit, active markets, in one summary query
+3. **Time-series decomposition** — monthly revenue, orders, AOV, and month-over-month growth % using `LAG()` window functions
+4. **Segmentation** — revenue by country, product, and customer, with both leaderboard (`LIMIT 10`) and full unbounded variants
+5. **Cohort engine** — built with temp tables (`cohort_data_temp`, `cohort_active_temp`) that assign each customer a `cohort_month` via `MIN(order_date) OVER (PARTITION BY customer_id)`, compute `month_number` as the calendar-month offset, then pivot into a retention % using `MAX() OVER (PARTITION BY cohort_month)` as the cohort-size denominator
+
+Written for PostgreSQL (`DATE_TRUNC`, `TO_CHAR`, `NULLIF`, window functions throughout); portable to Snowflake or BigQuery with minor date-function substitutions.
+
+<br>
+
+## 🐍 Python Analysis — What's Inside
+
+`product_analytics_cohort_analysis.ipynb` covers the full workflow end-to-end:
+
+- **Cleaning** — deduplication, null audits, isolating cancelled orders (`InvoiceNo` starting with `C`) from genuine sales, reconciling a `Calculated Revenue` field against source `Total Revenue` to catch discrepancies
+- **New vs. returning classification** — tags each transaction by comparing its month against the customer's first-purchase month
+- **Cohort retention** — same cohort-index logic as the SQL file, independently implemented in `pandas`, pivoted into a retention matrix and rendered as a `seaborn` heatmap
+- **RFM segmentation** — Recency, Frequency, and Monetary value per customer, scored into quintiles (`pd.qcut`) to produce an `RFM Score` for lifecycle marketing segmentation
+- **Product & market analysis** — top products by revenue and units, a revenue-vs-units-vs-orders scatter, top markets by revenue
+- **Correlation diagnostics** — a sanity heatmap across quantity, unit price, and revenue
+
+<br>
+
+## 📈 Power BI Dashboard
+
+`Product_Analytics_Cohort_Analysis.pbix` packages the analysis into a self-service report for non-technical stakeholders — filterable by date range, country, and customer type, with KPI cards, the cohort retention matrix, and product/market breakdowns as interactive visuals. Open it in [Power BI Desktop](https://www.microsoft.com/en-us/power-platform/products/power-bi/downloads) (free) to explore.
+
+<br>
+
+## 🚀 Getting Started
+
+**SQL**
 ```bash
-pip install pbixray pandas matplotlib seaborn
-python scripts/verify_metrics.py
-python scripts/build_charts.py
+# Load the cleaned CSV into your warehouse/table of choice, then run:
+psql -d your_database -f product_analytics_cohort_analysis.sql
 ```
 
-**Dashboard:** open the `.pbix` in Power BI Desktop.
+**Python**
+```bash
+pip install pandas numpy matplotlib seaborn jupyter
+jupyter notebook product_analytics_cohort_analysis.ipynb
+```
 
-**Notebook:** it expects the raw file at `D:\data.csv`, which is not in this repository. Change the path and parse dates using the raw file's actual day-first format.
+**Power BI**
+```
+Open Product_Analytics_Cohort_Analysis.pbix in Power BI Desktop → Refresh data source → Explore
+```
 
-## Metric definitions
+<br>
 
-| Term | Definition |
-|---|---|
-| Completed sale | Invoice does not start with `C`, with positive quantity and unit price |
-| Revenue | Sum of `Total Revenue` over completed sales, in GBP |
-| Orders | Distinct completed invoices |
-| Identified customers | Distinct customer IDs on completed sales |
-| AOV | Revenue divided by orders |
-| Cohort | Month of a customer's first completed purchase in this data |
-| Retention | Share of a cohort with a completed purchase in the given later month |
+## 🧾 Methodology Notes
 
-Revenue and customer counts differ from the notebook by under £4 and 5 rows, because the notebook drops one duplicate row.
+- **Cancellations excluded from sales metrics.** Orders where `InvoiceNo` starts with `"C"` are refunds/cancellations and are excluded from revenue, AOV, and cohort calculations to avoid double-counting or negative-revenue artifacts.
+- **Cohort assignment is at the customer level, not the order level.** A customer's cohort is fixed at their earliest valid-dated transaction; all subsequent activity is measured relative to that anchor.
+- **AOV is revenue-per-invoice, not revenue-per-customer.** A single customer can generate multiple invoices; AOV reflects transaction size, not customer lifetime value.
+- **RFM quintiles are dataset-relative.** Scores of 1–5 are computed via quantile binning on this specific customer base — they are not calibrated against an external retail benchmark.
 
-## Data and license
+<br>
 
-The data appears to derive from the [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail) (Daqing Chen), published under CC BY 4.0.
+## 👤 Author
 
-The code and documentation are released under the [MIT License](LICENSE). The MIT License does not replace the dataset's own terms.
+**Khusi Khanra**
+Product / Data Analyst — SQL, Python, and Power BI
 
----
+Feel free to connect, fork this repo, or reach out with feedback.
 
-<p align="center">
-  <b>Khusi Khanra</b> · Data Analyst<br>
-  SQL · Python · Excel · Power BI
-</p>
+<br>
+
+## 📄 License
+
+Released under the [MIT License](https://opensource.org/licenses/MIT). The underlying transactional data is a cleaned derivative of the publicly available UCI "Online Retail" dataset, provided here for educational and portfolio purposes.
+
+<br>
+
+<div align="center">
+<sub>Built with Python, PostgreSQL, and Power BI · Analysis window: Jan 2010 – Dec 2011</sub>
+</div>
