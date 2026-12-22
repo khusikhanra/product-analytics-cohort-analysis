@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Product Analytics and Cohort Analysis: who buys, what sells, and who comes back?" width="100%">
+ d:\assets\banner.svg
 </p>
 
 <p align="center">
